@@ -6,7 +6,7 @@ const Blog = () => {
   const [description, setDescription] = useState("");
   const [todos, setTodos] = useState([]);
   const [editId, setEditId] = useState(null);
-  const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"
+  const backendUrl = import.meta.env.VITE_BACKEND_URL 
 
 
 // api call
@@ -54,7 +54,7 @@ useEffect(() => {
 // add blog
   const addBlog = async()=>{
   try{
-  const {data} = await axios.post(`${backendUrl}/api/user/blog/`,{title, description},{ withCredentials: true });
+  const {data} = await axios.post(`${backendUrl}/api/user/blog`,{title, description},{ withCredentials: true });
   console.log(data)
   alert(data.message)
 
