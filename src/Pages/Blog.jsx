@@ -6,7 +6,7 @@ const Blog = () => {
   const [description, setDescription] = useState("");
   const [todos, setTodos] = useState([]);
   const [editId, setEditId] = useState(null);
-  const backendUrl = import.meta.env.Render_BACKEND_URL || "http://localhost:5000"
+  const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"
 
 
 // api call

@@ -3,7 +3,7 @@ import axios from "axios";
 
 const AdminPanel = () => {
   const [blogs, setBlogs] = useState([]);
-  const backendUrl = import.meta.env.Render_BACKEND_URL || "http://localhost:5000"
+  const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"
 
   const fetchAllBlogs = async () => {
     try {

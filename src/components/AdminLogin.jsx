@@ -7,7 +7,7 @@ const AdminLogin = () => {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const backendUrl = import.meta.env.Render_BACKEND_URL || "http://localhost:5000"
+  const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"
 
   const handleLogin = async (e) => {
     e.preventDefault();
