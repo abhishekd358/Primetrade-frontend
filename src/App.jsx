@@ -1,9 +1,10 @@
 import { Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import Blog from "./Pages/Blog";
+
 import Navbar from "./components/Navbar";
 import AdminLogin from "./components/AdminLogin";
 import AdminPanel from "./components/AdminPanel";
+import Home from "./Pages/Home";
+import Blog from "./Pages/Blog";
 
 function App() {
   return (

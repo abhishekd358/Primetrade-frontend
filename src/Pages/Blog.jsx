@@ -26,8 +26,9 @@ const fetchBlog = async()=>{
   }
 }
 
+
 useEffect(() => {
-  fetchBlog()
+  fetchBlog();
 }, [])
 
 
@@ -102,9 +103,8 @@ const updateBlog= async()=>{
     }
   };
 
-  const handleDelete = (_id) => {
-    deleteBlog(_id)
-    setTodos(todos.filter((todo) => todo._id !== _id));
+  const handleDelete = async(_id) => {
+    await deleteBlog(_id)
   };
 
   const handleEdit = async(_id) => {
