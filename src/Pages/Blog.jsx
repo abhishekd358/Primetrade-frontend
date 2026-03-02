@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+
+import api from "../api/axios.instance.js";
 
 const Blog = () => {
   const [title, setTitle] = useState("");
@@ -14,7 +15,7 @@ const Blog = () => {
 // fetch blog
 const fetchBlog = async()=>{
   try{
-  const {data} = await axios.get(`${backendUrl}/api/user/blog/`,{ withCredentials: true });
+  const {data} = await api.get(`/api/user/blog/`);
   // console.log(data.blogData)
   if(data.success){
     setTodos(data.blogData)
@@ -37,7 +38,7 @@ useEffect(() => {
 
   const deleteBlog = async(blogId)=>{
   try{
-  const {data} = await axios.delete(`${backendUrl}/api/user/blog/${blogId}`,{ withCredentials: true });
+  const {data} = await api.delete(`${backendUrl}/api/user/blog/${blogId}`,{ withCredentials: true });
   // console.log(data.blogData)
   alert(data.message)
   if(data.success){
@@ -54,7 +55,7 @@ useEffect(() => {
 // add blog
   const addBlog = async()=>{
   try{
-  const {data} = await axios.post(`${backendUrl}/api/user/blog`,{title, description},{ withCredentials: true });
+  const {data} = await api.post(`/api/user/blog`,{title, description});
   console.log(data)
   alert(data.message)
 
@@ -73,7 +74,7 @@ useEffect(() => {
 // update blog
 const updateBlog= async()=>{
   try{
-  const {data} = await axios.put(`${backendUrl}/api/user/blog/`,{blogId:editId, title, description},{ withCredentials: true });
+  const {data} = await api.put(`/api/user/blog/`,{blogId:editId, title, description});
   console.log(data)
   alert(data.message)
 

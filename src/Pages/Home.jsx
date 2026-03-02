@@ -23,6 +23,8 @@ const Home = () => {
   alert(data.message)
   if(data.success=== true){
     navigate('/blog')
+    // save token to localstorage
+    localStorage.setItem('token', data.token);
   }
 
   }catch(error){
@@ -40,6 +42,7 @@ const Home = () => {
     alert(data.message)
 
     if(data.success=== true){
+      localStorage.setItem('token', data.token);
       navigate('/blog')
   }
   }catch(error){
@@ -93,7 +96,7 @@ const Home = () => {
         <input
           type="email"
           name="email"
-          placeholder="Email"
+          placeholder="user@user.com"
           value={formData.email}
           onChange={handleChange}
           required
@@ -103,7 +106,7 @@ const Home = () => {
         <input
           type="password"
           name="password"
-          placeholder="Password"
+          placeholder="User001"
           value={formData.password}
           onChange={handleChange}
           required
